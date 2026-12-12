@@ -1,0 +1,73 @@
+name: Build failed in the app
+description: The Bootsmith app (Windows) stopped with an error while setting up or building the image.
+title: "[Build] "
+labels: ["bug", "app"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please fill in every field — the build log is the most important part.
+  - type: input
+    id: version
+    attributes:
+      label: Bootsmith version
+      description: Shown in the app's About screen.
+      placeholder: e.g. 1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Where did you get Bootsmith?
+      options:
+        - Microsoft Store
+        - Direct download
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device the image was for
+      options:
+        - Acer Predator Atlas 8
+        - OneXPlayer 3
+        - Other PC or handheld (generic image)
+    validations:
+      required: true
+  - type: input
+    id: steamos-build
+    attributes:
+      label: SteamOS build setting
+      description: What was in the SteamOS build box? Blank, "latest", or a build id.
+      placeholder: e.g. latest
+  - type: dropdown
+    id: step
+    attributes:
+      label: Which step failed?
+      options:
+        - Setting up the build environment
+        - Preparing the SteamOS image
+        - Building the installer image
+        - Other / not sure
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: e.g. Windows 11 24H2
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Build log
+      description: Paste the full log from the app, or drag the saved log file here. Remove anything you'd rather not share.
+      render: text
+    validations:
+      required: true

@@ -1,0 +1,76 @@
+name: Problem on the device
+description: Installing, repairing, booting or using SteamOS on your PC or handheld.
+title: "[Device] "
+labels: ["bug", "device"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! The logs from the USB stick usually show exactly what went wrong — please attach them.
+  - type: input
+    id: version
+    attributes:
+      label: Bootsmith version used to build the USB stick
+      placeholder: e.g. 1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options:
+        - Acer Predator Atlas 8
+        - OneXPlayer 3
+        - Lenovo Legion Go
+        - Other handheld
+        - Steam Machine
+        - Desktop or laptop PC
+    validations:
+      required: true
+  - type: input
+    id: device-other
+    attributes:
+      label: Device model (if "Other")
+  - type: dropdown
+    id: tool
+    attributes:
+      label: What were you doing?
+      options:
+        - Install SteamOS next to Windows
+        - Custom Install SteamOS
+        - Repair SteamOS
+        - Booting the USB stick
+        - Booting the installed SteamOS
+        - Using the installed SteamOS (controls, Decky, updates ...)
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: dual-boot
+    attributes:
+      label: Is Windows (or another OS) on the same drive?
+      options:
+        - "Yes"
+        - "No"
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: steamos-version
+    attributes:
+      label: SteamOS version (if it boots)
+      description: Settings → System, or "not booting".
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you tapped, what you expected, and what happened instead. Photos of the screen help.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: |
+        Drag the log files from the USB stick's home folder here: `*-install.log`, `steamos-repair-run.txt`,
+        `steamos-repair.log`, `boot-diagnostics.txt`. Remove anything you'd rather not share.

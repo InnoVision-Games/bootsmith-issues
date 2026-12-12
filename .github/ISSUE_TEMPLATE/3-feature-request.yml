@@ -1,0 +1,16 @@
+name: Feature request
+description: Something you'd like Bootsmith to do.
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: Describe the feature and the problem it solves for you.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Your device (if it matters)
